@@ -1,0 +1,26 @@
+overwrite: true
+generates:
+  ./src/module/codegen/core-gql.ts:
+    schema:
+      - https://rumah123portal.develop.99iddev.net/graphql/query:
+          headers:
+            X-Client: ${CORE_SERVICE_GRAPHQL_X_CLIENT}
+    plugins:
+      - typescript
+      - typescript-operations
+  ./src/module/codegen/agent-tools-gql.ts:
+    schema:
+      - https://agent-tools.develop.99iddev.net/query:
+          headers:
+            X-Market: RUMAH123
+            X-Client: ${CORE_SERVICE_GRAPHQL_X_CLIENT}
+            Authorization: ${AGENT_TOOLS_AUTH_TOKEN}
+    plugins:
+      - typescript
+      - typescript-operations
+  ./src/module/codegen/ms-cms-gql.ts:
+    schema:
+      - http://localhost:1337/graphql
+    plugins:
+      - typescript
+      - typescript-operations

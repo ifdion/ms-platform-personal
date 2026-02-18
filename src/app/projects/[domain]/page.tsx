@@ -1,5 +1,7 @@
+import { PageSectionsDynamicZone } from "@/module/codegen/ms-cms-gql";
 import { getPage } from "@/module/ms-cms/getPage";
 import { PageBuilder } from "@/module/page-builder";
+import { ThemeProvider } from "@/module/page-builder/components/ThemeProvider";
 import { notFound } from "next/navigation";
 
 export default async function Page({
@@ -14,8 +16,11 @@ export default async function Page({
   if (!page || !page.sections) notFound();
 
   return (
-    <>
-      <PageBuilder sections={page.sections} />
-    </>
+    <ThemeProvider
+      projectTheme={page.project?.theme}
+      pageTheme={page.theme}
+    >
+      <PageBuilder sections={page.sections as PageSectionsDynamicZone[]} />
+    </ThemeProvider>
   );
 }

@@ -1067,6 +1067,7 @@ export type Page = {
   redirectCode?: Maybe<Enum_Page_Redirectcode>;
   redirectUrl?: Maybe<Scalars['String']['output']>;
   sections?: Maybe<Array<Maybe<PageSectionsDynamicZone>>>;
+  theme?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
@@ -1090,6 +1091,7 @@ export type PageFiltersInput = {
   publishedAt?: InputMaybe<DateTimeFilterInput>;
   redirectCode?: InputMaybe<StringFilterInput>;
   redirectUrl?: InputMaybe<StringFilterInput>;
+  theme?: InputMaybe<StringFilterInput>;
   title?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
@@ -1103,6 +1105,7 @@ export type PageInput = {
   redirectCode?: InputMaybe<Enum_Page_Redirectcode>;
   redirectUrl?: InputMaybe<Scalars['String']['input']>;
   sections?: InputMaybe<Array<Scalars['PageSectionsDynamicZoneInput']['input']>>;
+  theme?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1140,6 +1143,7 @@ export type Project = {
   projectType?: Maybe<Enum_Project_Projecttype>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   slug: Scalars['String']['output'];
+  theme?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
@@ -1176,6 +1180,7 @@ export type ProjectFiltersInput = {
   projectType?: InputMaybe<StringFilterInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
   slug?: InputMaybe<StringFilterInput>;
+  theme?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
 
@@ -1187,6 +1192,7 @@ export type ProjectInput = {
   projectType?: InputMaybe<Enum_Project_Projecttype>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
+  theme?: InputMaybe<Scalars['String']['input']>;
 };
 
 export enum PublicationStatus {

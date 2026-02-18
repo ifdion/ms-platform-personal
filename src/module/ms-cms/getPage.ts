@@ -9,8 +9,12 @@ export async function getPage(projectSlug: string, pagePath: string) {
         title
         description
         path
+        theme
         redirectUrl
         redirectCode
+        project {
+          theme
+        }
         sections {
           __typename
           ... on ComponentSectionsHero {

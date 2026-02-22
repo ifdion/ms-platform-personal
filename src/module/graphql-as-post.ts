@@ -42,15 +42,27 @@ export const mutationGraphqlAsPost =
     });
   };
 
+type GraphQLResponse<T> = {
+  data: T;
+  httpStatus: number;
+};
+
 export const queryGraphqlAsPost =
-  (url: string, defaultHeader: Record<string, string> = {}) =>
-  async ({ request, query, headers = {} }: QueryParams): Promise<unknown> => {
+  <TResponse = unknown>(
+    url: string,
+    defaultHeader: Record<string, string> = {},
+  ) =>
+  async ({
+    request,
+    query,
+    headers = {},
+  }: QueryParams): Promise<GraphQLResponse<TResponse>> => {
     const finalHeaders = {
       ...defaultHeader,
       ...headers,
     };
 
-    return fetch(url, {
+    const res = await fetch(url, {
       method: "POST",
       headers: finalHeaders,
       body: JSON.stringify({
@@ -60,9 +72,10 @@ export const queryGraphqlAsPost =
         },
       }),
       cache: "no-store",
-    }).then(async (res) => {
-      const httpStatus = res.status;
-      const data = await res.json();
-      return { data, httpStatus };
     });
+
+    const httpStatus = res.status;
+    const data = await res.json();
+
+    return { data, httpStatus };
   };

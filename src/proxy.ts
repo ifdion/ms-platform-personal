@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest) {
     domain = host;
   }
 
-  if (!domain) return NextResponse.next();
+  if (!domain || host.startsWith("localhost")) return NextResponse.next();
 
   // Rewrite to internal structure
   url.pathname = `/projects/${domain}${url.pathname}`;
@@ -44,8 +44,11 @@ export const config = {
      * Match all paths except for:
      * 1. /api routes
      * 2. /_next (Next.js internals)
-     * 3. all root files inside /public (e.g. /favicon.ico)
+     * 3. static root files inside /public (e.g. /favicon.ico)
      */
     "/((?!api|_next|[\\w-]+\\.\\w+).*)",
+    // Explicitly include tenant-served root files
+    "/robots.txt",
+    "/sitemap.xml",
   ],
 };

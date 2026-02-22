@@ -67,6 +67,144 @@ export async function getPage(projectSlug: string, pagePath: string) {
               color
             }
           }
+          ... on ComponentSectionsRegisterForm {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsAgentArchive {
+            id
+            title
+            subTitle
+            description
+            hasSchema
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsAgentArchiveFilter {
+            id
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsAgentProfile {
+            id
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsAgentRegistration {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsModal {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsModalEnquiry {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsMortgageCalculator {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsPropertyArchive {
+            id
+            title
+            subTitle
+            description
+            hasSchema
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsPropertyArchiveFilter {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsPropertyArchiveInternalLinks {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsPropertyDetail {
+            id
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsPropertyGallery {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsSubUnits {
+            id
+            title
+            subTitle
+            description
+            design {
+              template
+              color
+            }
+          }
+          ... on ComponentSectionsHtmlContent {
+            id
+            title
+            content
+          }
           ... on Error {
             code
             message
@@ -90,8 +228,6 @@ export async function getPage(projectSlug: string, pagePath: string) {
     request: requestFilters,
     query,
   })) as { data: { data: Query } };
-
-  console.debug(JSON.stringify(result, null, 2));
 
   return result.data.data.pages?.[0] || null;
 }

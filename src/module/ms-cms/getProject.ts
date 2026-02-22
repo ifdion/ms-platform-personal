@@ -9,6 +9,7 @@ export async function getProject(projectSlug: string) {
         name
         slug
         projectType
+        robots
         organizationUuids
         createdAt
         updatedAt

@@ -1142,6 +1142,7 @@ export type Project = {
   pages_connection?: Maybe<PageRelationResponseCollection>;
   projectType?: Maybe<Enum_Project_Projecttype>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  robots?: Maybe<Scalars['String']['output']>;
   slug: Scalars['String']['output'];
   theme?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -1179,6 +1180,7 @@ export type ProjectFiltersInput = {
   pages?: InputMaybe<PageFiltersInput>;
   projectType?: InputMaybe<StringFilterInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
+  robots?: InputMaybe<StringFilterInput>;
   slug?: InputMaybe<StringFilterInput>;
   theme?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
@@ -1191,6 +1193,7 @@ export type ProjectInput = {
   pages?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   projectType?: InputMaybe<Enum_Project_Projecttype>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  robots?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   theme?: InputMaybe<Scalars['String']['input']>;
 };

@@ -4825,6 +4825,8 @@ export type UserFilter = {
    * will be included in the results.
    */
   hasAward?: InputMaybe<Scalars['Boolean']['input']>;
+  /** If set to `true`, deduplicate users by phone number. */
+  isNeedDeduplicate?: InputMaybe<Scalars['Boolean']['input']>;
   keyword?: InputMaybe<Scalars['String']['input']>;
   languages: Array<Scalars['String']['input']>;
   locations: Array<UserLocationFilter>;

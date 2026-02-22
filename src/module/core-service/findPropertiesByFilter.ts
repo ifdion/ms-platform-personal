@@ -3,6 +3,7 @@ import {
   EnumSubChannel,
   FindPropertiesByFiltersRequest,
   PropertySearchSort,
+  Query,
 } from "../codegen/core-gql";
 import { coreQuery } from "./helper";
 
@@ -742,12 +743,10 @@ const defaultRequest: Partial<FindPropertiesByFiltersRequest> = {
 export const findPropertiesByFilter = async (
   request: Partial<FindPropertiesByFiltersRequest>,
 ) => {
-  const response = await coreQuery({
+  const result = (await coreQuery({
     request: { ...defaultRequest, ...request },
     query: defaultQuery,
-  });
+  })) as { data: { data: Query } };
 
-  // console.debug(9900, response);
-
-  return response;
+  return result.data.data.FindPropertiesByFilters;
 };

@@ -1,4 +1,4 @@
-import { SearchSuggestionUrlRequest } from "../codegen/core-gql";
+import { Query, SearchSuggestionUrlRequest } from "../codegen/core-gql";
 import { PORTAL_ID } from "./constant";
 import { coreQuery } from "./helper";
 
@@ -87,16 +87,10 @@ const defaultRequest: Partial<SearchSuggestionUrlRequest> = {
 };
 
 export const getSearchSuggestionLocationByURL = async (urls: string[]) => {
-  const response = await coreQuery({
+  const result = (await coreQuery({
     request: { ...defaultRequest, urls },
     query: defaultQuery,
-  });
+  })) as { data: { data: Query } };
 
-  return response;
-
-  // return (
-  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //   ((response as any)?.data?.data?.GetSearchSuggestionLocationByURL
-  //     ?.suggestionResult || []) as SuggestionResult[]
-  // );
+  return result.data.data.GetSearchSuggestionLocationByURL?.suggestionResult;
 };

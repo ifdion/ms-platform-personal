@@ -21,6 +21,7 @@ export type AcceptCollectionInvitationInput = {
 
 export type AcceptInvitationResponse = {
   __typename?: 'AcceptInvitationResponse';
+  collectionName?: Maybe<Scalars['String']['output']>;
   collectionUuid?: Maybe<Scalars['String']['output']>;
   errorMessage?: Maybe<Scalars['String']['output']>;
   isSuccess: Scalars['Boolean']['output'];
